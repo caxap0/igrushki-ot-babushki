@@ -128,5 +128,35 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  setupToyPrices();
   setupOrderForm();
 });
+function setupToyPrices() {
+  const settings = window.TOY_PRICE_SETTINGS;
+  if (!settings) return;
+
+  const promoIsActive = Date.now() <= Date.parse(settings.discountEndsAt);
+  const rubles = new Intl.NumberFormat('ru-RU', {
+    style: 'currency',
+    currency: 'RUB',
+    maximumFractionDigits: 0,
+  });
+
+  document.querySelectorAll('[data-price-for]').forEach((priceEl) => {
+    const product = settings.products[priceEl.dataset.priceFor];
+    if (!product || !Number.isFinite(product.basePrice)) return;
+
+    if (promoIsActive) {
+      const salePrice = Math.round(product.basePrice * (1 - settings.discountRate));
+      priceEl.innerHTML = `<span class="price-caption">Цена от</span> <del>${rubles.format(product.basePrice)}</del> <strong>${rubles.format(salePrice)}</strong> <span class="price-discount">−${Math.round(settings.discountRate * 100)}%</span>`;
+    } else {
+      priceEl.innerHTML = `<span class="price-caption">Цена от</span> <strong>${rubles.format(product.basePrice)}</strong>`;
+    }
+    priceEl.hidden = false;
+  });
+
+  if (!promoIsActive) {
+    document.querySelectorAll('.promo-copy').forEach((el) => { el.hidden = true; });
+    document.querySelectorAll('.promo-expired-copy').forEach((el) => { el.hidden = false; });
+  }
+}

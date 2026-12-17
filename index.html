@@ -9,7 +9,7 @@
   <meta name="description" content="Вязаные игрушки ручной работы на заказ в Елабуге: герои мультиков, игрушки по фото и по вашей идее. Мишки, куклы, зверята — бабушка вяжет сама. Оставьте заявку на сайте.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://igrushki-babushki.ru/">
-  <meta name="theme-color" content="#EEF4F8">
+  <meta name="theme-color" content="#12344A">
   <link rel="icon" type="image/png" href="img/favicon.png">
 
   <meta property="og:title" content="Вязаные игрушки на заказ в Елабуге — Игрушки от бабушки">
@@ -32,7 +32,7 @@
     "description": "Вязаные игрушки ручной работы на заказ: герои мультиков, игрушки по фото и по вашей идее.",
     "url": "https://igrushki-babushki.ru/",
     "image": "https://igrushki-babushki.ru/img/og.jpg",
-    "logo": "https://igrushki-babushki.ru/img/logo.png",
+    "logo": "https://igrushki-babushki.ru/img/logo-newyear.png",
     "address": { "@type": "PostalAddress", "addressLocality": "Елабуга", "addressRegion": "Республика Татарстан", "addressCountry": "RU" },
     "areaServed": { "@type": "City", "name": "Елабуга" },
     "priceRange": "по договорённости"
@@ -44,7 +44,7 @@
   <header class="site-header band--white">
     <div class="container header-inner">
       <a class="brand" href="#top">
-        <img src="img/logo.png" width="44" height="44" alt="">
+        <img src="img/logo-newyear.png" width="52" height="52" alt="">
         <span class="site-name">Игрушки от бабушки</span>
       </a>
       <nav class="site-nav" aria-label="Разделы сайта">
@@ -60,11 +60,13 @@
     <section class="band band--blue intro">
       <div class="container hero">
         <div class="hero-text">
-          <h1>Подарок, который не купишь в магазине</h1>
-          <p class="intro-text">Вязаная игрушка по вашей идее — на день рождения, Новый год или просто так. Бабушка свяжет героя из мультика, игрушку по фото или то, что вы придумаете.</p>
+          <p class="holiday-kicker promo-copy">Новогоднее предложение · до 31 января 2027</p>
+          <h1><span class="promo-copy">Тёплый подарок ручной работы к Новому году</span><span class="promo-expired-copy" hidden>Подарок, который не купишь в магазине</span></h1>
+          <p class="intro-text">Бабушка вяжет игрушки из гипоаллергенной детской пряжи «Пехорка». Каждую игрушку можно обсудить по размеру и цвету.</p>
+          <p class="holiday-offer promo-copy">Праздничная скидка 15% на игрушки из каталога</p>
           <p class="intro-text">Пока работаем только в Елабуге.</p>
           <a class="btn" href="#zayavka">Оставить заявку</a>
-          <p class="muted note">Цена и сроки обсуждаются лично</p>
+          <p class="muted note">Стоимость зависит от размера и деталей. Бабушка подтвердит цену до начала работы.</p>
         </div>
         <img class="hero-img" src="img/hero.webp" width="1152" height="960" alt="Вязаные лев, мишка и сова рядом с подарочной коробкой" fetchpriority="high">
       </div>
@@ -73,86 +75,94 @@
     <section class="band band--white" id="raboty">
       <div class="container">
         <h2>Работы бабушки</h2>
-        <p class="muted">Это примеры работ — бабушка свяжет и по вашей идее.</p>
+        <p class="muted">Это примеры работ — бабушка свяжет и по вашей идее. <span class="promo-copy">До 31 января действует праздничная скидка 15%.</span><span class="promo-expired-copy" hidden>Уточните текущую стоимость при заказе.</span></p>
         <div class="gallery">
 
-          <article class="card">
+          <article class="card" data-product="dragon">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Дракончик">
               <img src="img/toys/01.webp" width="896" height="1120" alt="Вязаный зелёный дракончик с жёлтой короной и белыми рожками">
             </button>
             <div class="card-body">
               <h3>Дракончик</h3>
               <p class="card-desc">Зелёный дракончик с жёлтой короной и белыми рожками.</p>
+              <p class="card-price" data-price-for="dragon" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="snake">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Змейка">
               <img src="img/toys/02.webp" width="896" height="1120" alt="Вязаная длинная полосатая змейка, свёрнутая кольцом">
             </button>
             <div class="card-body">
               <h3>Змейка</h3>
               <p class="card-desc">Длинная полосатая змейка, сворачивается кольцом.</p>
+              <p class="card-price" data-price-for="snake" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="sleepy-bear">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Мишка-соня">
               <img src="img/toys/03.webp" width="896" height="1120" alt="Вязаный плюшевый мишка в пижаме и колпаке с помпоном">
             </button>
             <div class="card-body">
               <h3>Мишка-соня</h3>
               <p class="card-desc">Плюшевый мишка в пижаме и колпаке с помпоном.</p>
+              <p class="card-price" data-price-for="sleepy-bear" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="fawn">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Оленёнок">
               <img src="img/toys/04.webp" width="896" height="1120" alt="Вязаный оленёнок с рожками, бантиком и в юбочке" loading="lazy">
             </button>
             <div class="card-body">
               <h3>Оленёнок</h3>
               <p class="card-desc">Оленёнок с рожками, бантиком и в юбочке.</p>
+              <p class="card-price" data-price-for="fawn" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="doll">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Кукла с кудряшками">
               <img src="img/toys/05.webp" width="896" height="1120" alt="Большая вязаная кукла с кудряшками в розовой кофточке и полосатой юбке" loading="lazy">
             </button>
             <div class="card-body">
               <h3>Кукла с кудряшками</h3>
               <p class="card-desc">Большая кукла в розовой кофточке и полосатой юбке.</p>
+              <p class="card-price" data-price-for="doll" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="owl">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Сова-отличница">
               <img src="img/toys/06.webp" width="896" height="1120" alt="Вязаная круглая сова в шапочке выпускника" loading="lazy">
             </button>
             <div class="card-body">
               <h3>Сова-отличница</h3>
               <p class="card-desc">Круглая сова в шапочке выпускника.</p>
+              <p class="card-price" data-price-for="owl" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="lion">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Лёва">
               <img src="img/toys/07.webp" width="896" height="1120" alt="Вязаный плюшевый рыжий лев с кудрявой гривой" loading="lazy">
             </button>
             <div class="card-body">
               <h3>Лёва</h3>
               <p class="card-desc">Плюшевый рыжий лев с кудрявой гривой.</p>
+              <p class="card-price" data-price-for="lion" hidden></p>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card" data-product="bather">
             <button class="card-photo js-zoom" type="button" aria-label="Открыть фото крупнее: Банщик с веником">
               <img src="img/toys/08.webp" width="896" height="1120" alt="Вязаный усатый банщик в халате с веником в руке" loading="lazy">
             </button>
             <div class="card-body">
               <h3>Банщик с веником</h3>
               <p class="card-desc">Усатый банщик в халате и с веником в руке.</p>
+              <p class="card-price" data-price-for="bather" hidden></p>
             </div>
           </article>
 
@@ -247,7 +257,7 @@
         </details>
         <details class="faq-item">
           <summary>Сколько стоит игрушка?</summary>
-          <p>Цена зависит от размера, пряжи и сложности. Её называет бабушка, когда вы обсудите заказ.</p>
+          <p>Стоимость зависит от размера и сложности. <span class="promo-copy">До 31 января 2027 года действует праздничная скидка 15%.</span><span class="promo-expired-copy" hidden></span> Итоговую цену бабушка подтвердит до начала работы.</p>
         </details>
         <details class="faq-item">
           <summary>Сколько ждать?</summary>
@@ -275,6 +285,7 @@
     <img id="lightbox-img" alt="">
   </dialog>
 
+  <script src="prices.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
