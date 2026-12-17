@@ -1,14 +1,16 @@
 :root {
-  --bg: #EEF4F8;
-  --card: #FFFFFF;
-  --white: #FFFFFF;
-  --border: #D6E2EA;
-  --text: #1F3347;
-  --muted: #5A6B7B;
-  --btn: #F2B33D;
-  --btn-hover: #E0A12B;
-  --btn-text: #1F3347;
-  --focus: #1F3347;
+  --bg: #F6F0E5;
+  --card: #FFFCF6;
+  --white: #FFFCF6;
+  --border: #E8DDCD;
+  --text: #382A22;
+  --muted: #76685E;
+  --btn: #B94E4A;
+  --btn-hover: #9F3F3B;
+  --btn-text: #FFFFFF;
+  --focus: #245B45;
+  --pine: #245B45;
+  --berry: #B94E4A;
 }
 
 *,
@@ -524,25 +526,167 @@ summary:focus-visible {
 }
 
 /* Новогоднее оформление */
-:root { --winter: #12344A; --pine: #176B5B; --berry: #A63D4A; }
-.site-header.band--white { background: var(--winter); border-bottom-color: #2b5268; }
-.site-header .brand, .site-header .site-nav a { color: #fff; }
-.band--blue { background: #EAF3F5; }
-.intro { background: linear-gradient(135deg, #12344A, #176B5B); color: #fff; }
-.intro .muted { color: #d6e6eb; }
-.holiday-kicker { margin-bottom: 12px; color: #F6D98B; font-weight: 700; }
+body {
+  background: var(--bg);
+}
 
-body { background: #F7F2E8; }
-.band--white { background: #FFFCF4; }
-.site-header.band--white { box-shadow: 0 3px 14px rgba(18, 52, 74, .12); }
-.site-header a:focus-visible { outline-color: #FFE7A3; }
-.card { border-color: #E8DDC9; }
-.card h3 { color: #14594B; }
-.btn { background: #E8B84E; }
-.btn:hover { background: #DDAA3A; }
-.holiday-offer { padding: 12px 16px; border-left: 4px solid #C95C5C; background: rgba(255,255,255,.12); border-radius: 0 8px 8px 0; }
-.price-caption { font-size: 15px; color: var(--muted); }
-.card-price del { color: var(--muted); font-size: 15px; }
-.card-price strong { color: #A63D4A; font-size: 21px; }
-.price-discount { padding: 2px 7px; border-radius: 999px; background: #A63D4A; color: #fff; font-size: 13px; font-weight: 700; }
-.holiday-offer { margin: 8px 0 14px; color: #FFE7A3; font-size: 20px; font-weight: 700; padding: 12px 16px; border-left: 4px solid #C95C5C; background: rgba(255,255,255,.12); border-radius: 0 8px 8px 0; }
+.band--blue {
+  background: var(--bg);
+}
+
+.band--white {
+  background: var(--white);
+}
+
+.site-header.band--white {
+  position: relative;
+  z-index: 2;
+  background: #FFFCF6;
+  border: 0;
+  box-shadow: 0 2px 10px rgba(56, 42, 34, .07);
+}
+
+.site-header .brand,
+.site-header .site-nav a {
+  color: var(--text);
+}
+
+.site-nav a {
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--pine);
+}
+
+.site-header a:focus-visible {
+  outline-color: var(--pine);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background:
+    radial-gradient(ellipse at 6px 0, transparent 5px, var(--pine) 5.5px, var(--pine) 6.5px, transparent 7px) 0 0 / 72px 12px repeat-x,
+    radial-gradient(circle, #B94E4A 0 3px, transparent 3.5px) 28px 5px / 72px 12px repeat-x,
+    radial-gradient(circle, #D2A64C 0 3px, transparent 3.5px) 64px 5px / 72px 12px repeat-x;
+  pointer-events: none;
+}
+
+.intro {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.intro .muted {
+  color: var(--muted);
+}
+
+.holiday-kicker {
+  margin-bottom: 12px;
+  color: var(--pine);
+  font-weight: 700;
+}
+
+.holiday-offer {
+  margin: 8px 0 14px;
+  padding: 12px 16px;
+  color: var(--berry);
+  font-size: 20px;
+  font-weight: 700;
+  border-left: 4px solid var(--pine);
+  background: #EFE5D5;
+  border-radius: 0 8px 8px 0;
+}
+
+.hero-img {
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(56, 42, 34, .16);
+}
+
+@media (min-width: 900px) {
+  .hero.container {
+    max-width: 1200px;
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    gap: 40px;
+  }
+}
+
+.intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .9) 0 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(194, 160, 119, .28) 0 1px, transparent 1.8px);
+  background-size: 83px 97px, 137px 151px;
+  background-position: 0 0, 41px 22px;
+  animation: winter-snow 18s linear infinite;
+}
+
+@keyframes winter-snow {
+  to { background-position: 0 97px, 41px 173px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro::before { animation: none; }
+}
+
+.band h2 {
+  text-align: center;
+  font-size: clamp(30px, 3.5vw, 38px);
+}
+
+.gallery {
+  margin-top: 32px;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 8px 24px rgba(56, 42, 34, .10);
+}
+
+@media (min-width: 1040px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card-price del {
+  color: #77695F;
+  font-size: 15px;
+}
+
+.card-price strong {
+  color: var(--berry);
+  font-size: 21px;
+}
+
+.price-caption {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.price-discount {
+  display: none;
+}
+
+.form-card {
+  background: #EFE8DC;
+  border-color: #E5D9C9;
+}
+
+.faq-item {
+  border-color: #E8DDCD;
+  box-shadow: 0 3px 12px rgba(56, 42, 34, .05);
+}
